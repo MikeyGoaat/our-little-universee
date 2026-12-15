@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f3">
+<title>Our Little Universe · Harlow & Alisha</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{
+ --ink:#44363e;--muted:#877681;--pink:#f5cbd5;--rose:#c96f86;--red:#a94e62;
+ --sage:#c8d8c5;--blue:#c9deed;--cream:#fffaf6;--paper:#fffdfb;
+ --line:#eadfe3;--shadow:0 18px 50px rgba(105,69,83,.09);--radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;background:
+ radial-gradient(ellipse at 4% 5%,#ffe8ee 0,transparent 28%),
+ radial-gradient(ellipse at 96% 18%,#e5f0f8 0,transparent 27%),
+ radial-gradient(ellipse at 12% 70%,#e8f0e3 0,transparent 28%),
+ linear-gradient(145deg,#fff9f7,#fff5f6 48%,#f3f8fb);background-attachment:fixed}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.hidden{display:none!important}
+#gate{min-height:100svh;display:grid;place-items:center;padding:22px}
+.gate-card{width:min(440px,100%);background:#ffffffd9;backdrop-filter:blur(16px);border:1px solid #fff;border-radius:30px;padding:38px 30px;box-shadow:var(--shadow);text-align:center}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-weight:700}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif}
+.gate-card h1{font-size:clamp(2.4rem,9vw,4rem);line-height:1.04;margin:14px 0}
+.gate-card p{color:var(--muted);line-height:1.7}
+.field{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px 15px;color:var(--ink);outline:none;min-width:0}
+.field:focus{border-color:#d38da0;box-shadow:0 0 0 3px #f5dce3}
+.btn{border:0;border-radius:999px;padding:12px 18px;background:var(--red);color:white;font-weight:700;box-shadow:0 7px 18px #a94e6226;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.08)}
+.btn.soft{background:#f8e5ea;color:#8c4c60;box-shadow:none}
+.btn.sage{background:#e3eee0;color:#4e6c55;box-shadow:none}
+.btn.blue{background:#e4f0f8;color:#4c6d84;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:8px 12px;font-size:.82rem}
+.gate-error{color:#a94e62;min-height:1.3em;font-size:.85rem;margin-top:8px}
+#app{display:none}
+.topbar{position:sticky;top:0;z-index:20;background:#fffaf2d9;backdrop-filter:blur(16px);border-bottom:1px solid #eadfe388}
+.nav{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.brand{font-family:'Playfair Display',serif;font-size:1.25rem;white-space:nowrap}
+.brand span{color:var(--rose)}
+.navlinks{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:700;white-space:nowrap;padding:9px 11px;border-radius:999px}
+.navlinks a:hover,.navlinks a.active{background:#f8e5ea;color:#8d4c60}
+main{max-width:1080px;margin:auto;padding:26px 20px 90px}
+.hero{position:relative;overflow:hidden;min-height:390px;padding:clamp(30px,6vw,68px);border-radius:34px;background:
+ linear-gradient(120deg,#fff0f3eF,#f8f0f0e8 42%,#eaf3f8ed 75%,#edf3e9ee);
+ border:1px solid #fff;box-shadow:var(--shadow);display:flex;align-items:center}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.hero:before{width:260px;height:260px;background:#f4c8d4aa;right:-50px;top:-80px}
+.hero:after{width:230px;height:230px;background:#c8dfed99;right:150px;bottom:-150px}
+.hero-content{position:relative;z-index:1;max-width:660px}
+.hero h1{font-size:clamp(3rem,8vw,5.8rem);line-height:.98;letter-spacing:-.04em;margin:14px 0}
+.hero h1 em{color:var(--red);font-weight:500}
+.hero p{max-width:570px;line-height:1.8;color:#766873}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#ffffffb8;border:1px solid #fff;padding:8px 12px;border-radius:999px;color:#78636e;font-size:.8rem}
+.section{padding-top:74px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.section-head h2{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;margin:7px 0 0}
+.section-head p{max-width:480px;color:var(--muted);line-height:1.7;margin:0}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{min-width:0;background:#ffffffd9;border:1px solid #fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
+.card h3{font-size:1.45rem;margin:0 0 8px}
+.card p{color:var(--muted);line-height:1.7}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.timebox{background:linear-gradient(145deg,#fff1f4,#f2f7fa);border:1px solid white;border-radius:17px;padding:15px 8px;text-align:center}
+.timebox strong{display:block;font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--red)}
+.timebox span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.clockrow{display:flex;gap:12px;flex-wrap:wrap}
+.clock{flex:1;min-width:140px;background:#f7f3f4;border-radius:16px;padding:14px}
+.clock b{display:block;font-size:1.35rem}
+.letter-card{background:linear-gradient(135deg,#fffaf5,#fff1f4 55%,#f1f7fa);padding:clamp(22px,5vw,48px);border:1px solid #fff;border-radius:28px;box-shadow:var(--shadow)}
+.letter-top{text-align:center;margin-bottom:28px}
+.letter-top h3{font-size:2rem;margin:8px 0}
+.letter-body{max-width:760px;margin:auto;font-family:'Playfair Display',Georgia,serif;font-size:1.08rem;line-height:1.95;color:#58454e}
+.letter-body p{margin:0 0 18px;color:inherit;overflow-wrap:anywhere}
+.letter-body em{color:#a65369}
+.poem{margin:26px 0;padding:20px 22px;border-left:3px solid #cf8d9e;background:#ffffffad;border-radius:0 16px 16px 0;color:#805767;font-style:italic}
+.poem small{display:block;margin-top:9px;font:700 .67rem 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a47e89}
+.subtle{font-size:.82rem;color:var(--muted)}
+.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.wheel-box{text-align:center;background:linear-gradient(145deg,#fff1f4,#edf5f8);padding:28px;border-radius:22px}
+.question{font-family:'Playfair Display',serif;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.45;min-height:105px;display:grid;place-items:center;margin:18px auto;max-width:700px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:white;color:var(--muted);border-radius:999px;padding:8px 12px;font-size:.78rem}
+.chip.selected{background:#f7dfe6;color:#8e4a60;border-color:#edc6d1}
+.answer-log,.goal-list,.name-list,.note-list{display:grid;gap:10px;margin-top:15px}
+.log-item,.goal-item,.name-item,.note-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.log-item p{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.goal-item{display:flex;gap:10px;align-items:flex-start}
+.goal-item input{margin-top:4px;accent-color:#c56e85}
+.goal-item span{line-height:1.5}
+.progress{height:9px;background:#f0e7ea;border-radius:999px;overflow:hidden;margin:12px 0}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d98ca0,#a9c8b0);border-radius:999px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.photo-card{overflow:hidden;border-radius:18px;background:#fff;border:1px solid var(--line);min-width:0}
+.photo-card img{width:100%;height:210px;object-fit:cover;display:block;background:#f5edf0}
+.photo-info{padding:12px}
+.photo-info b{display:block;overflow-wrap:anywhere}
+.photo-info p{font-size:.83rem;margin:5px 0 10px;overflow-wrap:anywhere}
+.photo-actions{display:flex;gap:6px;flex-wrap:wrap}
+.photo-actions button{font-size:.75rem}
+.empty{border:1px dashed #d9c8ce;border-radius:18px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
+.timeline{position:relative;margin:18px 0 0 8px;padding-left:26px;border-left:2px solid #e8cbd4}
+.event{position:relative;padding:0 0 24px 10px}
+.event:before{content:"";position:absolute;width:12px;height:12px;background:#d98ca0;border:3px solid #fff;border-radius:50%;left:-34px;top:4px;box-shadow:0 0 0 2px #e8cbd4}
+.event b{display:block}.event small{color:var(--rose);font-weight:700;letter-spacing:.06em}
+.family-hero{background:linear-gradient(135deg,#edf4e9,#fff0f3 55%,#edf6fb)}
+.name-item{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.name-item .name{font-family:'Playfair Display',serif;font-size:1.25rem}
+.name-item small{display:block;color:var(--muted);margin-top:3px}
+.name-item button{flex-shrink:0}
+.question-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:10px}
+.question-card summary{cursor:pointer;font-weight:700;line-height:1.5}
+.question-card p{margin:10px 0 0}
+.vision{background:linear-gradient(135deg,#f8e9ed,#eef5f8);border-radius:18px;padding:18px}
+.footer{text-align:center;padding:50px 10px 10px;color:var(--muted);font-size:.82rem}
+.firework{position:fixed;z-index:100;pointer-events:none;width:8px;height:8px;border-radius:50%;animation:burst .85s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(0)}}
+@media(max-width:780px){.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.nav{align-items:flex-start;flex-direction:column;gap:7px}.navlinks{width:100%}.hero{min-height:340px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){main{padding:16px 13px 70px}.hero{border-radius:24px;padding:28px 22px}.section{padding-top:56px}.section-head{display:block}.section-head p{margin-top:10px}.timer{grid-template-columns:repeat(2,1fr)}.gallery-grid{grid-template-columns:1fr 1fr}.photo-card img{height:155px}.card{padding:18px}.letter-body{font-size:1rem}.brand{font-size:1.12rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gate">
+ <div class="gate-card">
+  <div class="eyebrow">a little universe, just for two</div>
+  <h1>Harlow <em style="color:#c96f86">&</em> Alisha</h1>
+  <p>Somewhere between two countries, two time zones, and a thousand conversations, we made a little world of our own.</p>
+  <input id="password" class="field" type="password" placeholder="Our little secret" autocomplete="current-password">
+  <div style="margin-top:12px"><button class="btn" id="enter">Open our universe ♡</button></div>
+  <div id="gateError" class="gate-error"></div>
+ </div>
+</div>
+<div id="app">
+<header class="topbar"><nav class="nav">
+ <div class="brand">our little <span>universe</span> ♡</div>
+ <div class="navlinks">
+  <a href="#home">Home</a><a href="#letter">Letter</a><a href="#time">Our time</a><a href="#story">Story</a><a href="#questions">Questions</a><a href="#goals">Goals</a><a href="#gallery">Gallery</a><a href="#family">Our family</a><a href="#dreams">Dreams</a>
+ </div>
+</nav></header>
+<main>
+<section id="home" class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Pakistan ♡ United Kingdom · since 10 December 2026</div>
+  <h1>Two hearts.<br><em>One little universe.</em></h1>
+  <p>A place for our memories, our ridiculous questions, our plans, the pictures we never want to lose, and every little thing we're building together.</p>
+  <div class="hero-meta"><span class="pill">♡ Harlow & Alisha</span><span class="pill">✦ Us, till eternity</span><span class="pill" id="todayLabel">Made with love</span></div>
+  <div class="action-row"><a class="btn" href="#letter" style="text-decoration:none">Read your letter</a><a class="btn soft" href="#family" style="text-decoration:none">Dream about our family</a></div>
+ </div>
+</section>
+
+<section id="letter" class="section">
+ <div class="section-head"><div><div class="eyebrow">first things first</div><h2>A letter for Alisha</h2></div><p>December 14, 2026 · The words I wish I could hand you in person.</p></div>
+ <article class="letter-card">
+  <div class="letter-top"><div class="eyebrow">a little something, from my heart</div><h3 class="serif">My dearest Alisha,</h3><div class="subtle">Read this slowly. It's yours.</div></div>
+  <div class="letter-body">
+   <p>I wish you could see yourself through my eyes, even if only for a moment. Not because I think you need to change the way you see yourself, but because I wish you could understand just how much beauty there is in the person you sometimes forget to appreciate.</p>
+   <p>I love the little things about you. The details you probably don&#x27;t even think twice about. Your eyes, your expressions, the way your hair falls, the little things you do without noticing. I love the way you can make an ordinary moment feel like something I want to remember. And I hope you know that none of those things are requirements for my affection. You don&#x27;t have to look beautiful every day, say the perfect thing, or be in a good mood for me to care about you. You are allowed to have difficult days. You are allowed to be quiet, uncertain, overwhelmed, or simply not yourself for a while.</p>
+   <p>I don&#x27;t want you to ever feel as though you have to perform happiness around me. You don&#x27;t have to pretend everything is alright just to keep things peaceful. If something weighs on your heart, I want you to feel that you can tell me. If you need reassurance, you can ask. If you need time, you can take it. I would rather understand what you&#x27;re feeling than have you carry it alone because you were afraid of being too much.</p>
+   <p>I know that the past can leave little doubts behind. Sometimes, even when something good finds us, a part of us wonders when it will stop being good. I cannot rewrite the things that happened before me, and I cannot promise that life will never become difficult. But I can promise that I will never intentionally make you feel foolish for trusting me. I want my words and actions to agree. I want you to know where you stand with me, without having to constantly wonder. I want honesty even when conversations are difficult, patience when we misunderstand each other, and the courage to talk instead of allowing silence to become a wall between us.</p>
+   <p>You will never have to earn basic kindness from me. You don&#x27;t have to compete for my attention, prove that you&#x27;re worthy of affection, or become someone easier to love. I want to know you as you are — not just the cheerful parts, not just the pretty moments, but the entire person. Your thoughts, your dreams, your strange little habits, your worries, your favourite things, and all the pieces of yourself that you might still be learning to understand.</p>
+   <p>And I hope you give yourself the same gentleness.</p>
+   <p>Please don&#x27;t be cruel to yourself on the days when you don&#x27;t feel particularly lovely. Don&#x27;t measure your worth by a mirror, a photograph, somebody else&#x27;s opinion, or one difficult day. You are so much more than the things you notice when you&#x27;re being hard on yourself. I wish you could see that you deserve tenderness without having to ask for it.</p>
+   <p>Sometimes the distance between us feels like such an unfair little detail. There are moments when I wish I could sit beside you and listen to you talk about absolutely nothing. I wish I could share the quiet moments, the random laughter, the ordinary afternoons that probably wouldn&#x27;t seem important to anyone else. I look forward to a time when caring about you doesn&#x27;t have to travel through a screen. Until then, I hope you never mistake the miles between us for a lack of sincerity.</p>
+   <p>I don&#x27;t want to build something with you out of impossible promises. I want something real. Something that grows through conversations, patience, laughter, forgiveness, honesty, and all the small decisions two people make to understand one another. I want us to be able to disagree without forgetting that we&#x27;re on the same side. I want us to celebrate each other&#x27;s successes without envy, support each other&#x27;s ambitions without fear, and make room for each other to grow.</p>
+   <p>I want to learn the little things that make you happy. I want to remember the stories behind the things you love. I want to know which songs remind you of certain moments, what places make you feel peaceful, what you dream about when you think of the future, and what makes you laugh when you least expect it. I want to keep discovering you, even years from now, when there are still new things to learn.</p>
+   <p>And if there is ever a day when you question whether you matter, I hope you remember this letter. You matter on your best days and your worst ones. You matter when you&#x27;re certain of yourself and when you&#x27;re not. You matter when you have everything figured out and when you&#x27;re still trying to find your way. Nothing about being human makes you less deserving of love.</p>
+   <p>There is a German sentence I keep coming back to:</p>
+   <div class="poem">„Bei dir muss ich nicht vollkommen sein, sondern einfach ich selbst.“<br>With you, I don't have to be perfect. I can simply be myself.<small>A little wish for us</small></div>
+   <p>And perhaps that&#x27;s one of the loveliest things I could ever hope for us: that we become a place where neither of us has to pretend. Where we can be honest, imperfect, hopeful, and entirely ourselves.</p>
+   <p>Alisha, I don&#x27;t know every chapter life has waiting for us. I don&#x27;t know exactly how every dream will unfold or what ordinary little adventures we&#x27;ll find along the way. But I know that I want to approach whatever comes with sincerity. I want to keep learning how to love you well, not just in the words I write, but in the way I listen, the way I communicate, and the way I treat your heart.</p>
+   <p>Thank you for being part of my days. Thank you for the laughter, the conversations, the little moments, and the hope you&#x27;ve brought into my life. I hope I can give you reasons to feel appreciated, respected, understood, and at peace.</p>
+   <p><strong>You do not have to be extraordinary to be precious. You do not have to be perfect to be loved. And you never have to make yourself smaller to deserve a place in someone's heart.</strong></p>
+   <p>I hope life is gentle with you. And on the days it isn't, I hope you remember that you deserve gentleness all the same.</p>
+   <p>Until the day I can tell you these things without a screen between us, let these words remind you that somewhere across all those miles, there is someone who is genuinely grateful to know you.</p>
+   <p><em>Yours, with tenderness, patience, and all my affection.</em></p>
+  </div>
+ </article>
+</section>
+
+<section id="time" class="section">
+ <div class="section-head"><div><div class="eyebrow">every second counts</div><h2>Our time</h2></div><p>From the moment this became our little forever.</p></div>
+ <div class="grid">
+  <div class="card span-8"><div class="eyebrow">together since · 10 December 2026 · 4:40 AM PKT</div><h3>And the clock keeps choosing us.</h3><div class="timer">
+   <div class="timebox"><strong id="days">0</strong><span>Days</span></div><div class="timebox"><strong id="hours">0</strong><span>Hours</span></div><div class="timebox"><strong id="minutes">0</strong><span>Minutes</span></div><div class="timebox"><strong id="seconds">0</strong><span>Seconds</span></div>
+  </div></div>
+  <div class="card span-4"><h3>Two time zones</h3><p>Even when our clocks disagree, we're still looking at the same sky.</p><div class="clockrow"><div class="clock"><span class="subtle">Pakistan</span><b id="pkClock">--:--</b><small>Rawalpindi</small></div><div class="clock"><span class="subtle">United Kingdom</span><b id="ukClock">--:--</b><small>UK time</small></div></div>
+   <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div class="subtle">A little weather check</div><div class="clockrow" style="margin-top:8px"><div class="clock"><span class="subtle">Rawalpindi</span><b id="pkWeather">--</b><small id="pkWeatherDetail">Loading local weather…</small></div></div><div style="display:flex;gap:7px;margin-top:9px"><input id="ukCity" class="field" placeholder="Her UK city" aria-label="UK city for weather"><button class="btn blue small" id="ukWeatherBtn">Check</button></div><div class="subtle" id="ukWeather" style="margin-top:7px">Enter her city to check the weather there.</div></div>
+  </div>
+ </div>
+</section>
+
+<section id="story" class="section">
+ <div class="section-head"><div><div class="eyebrow">the beginning of us</div><h2>Our story</h2></div><p>A tiny timeline for a story that's still being written.</p></div>
+ <div class="grid">
+  <div class="card span-7"><div class="timeline">
+   <div class="event"><small>THE FIRST HELLO</small><b>Equals</b><p>Two people in different places, not knowing one little match would become something this meaningful.</p></div>
+   <div class="event"><small>THE NEXT CHAPTER</small><b>Instagram</b><p>We exchanged Instagram, kept talking, and slowly made room for each other in our everyday lives.</p></div>
+   <div class="event"><small>THE MOMENT WE CHOSE</small><b>10 December 2026 · 4:40 AM</b><p>The date we mark as the beginning of our relationship. Our little universe got its name.</p></div>
+   <div class="event"><small>STILL TO COME</small><b>The first hello without a screen</b><p>One day, the miles become a memory and we get to make ordinary memories side by side.</p></div>
+  </div></div>
+  <div class="card span-5"><h3>Our map, for now</h3><p>One heart in Pakistan, one in the UK. Save the places you want to visit together.</p>
+   <label class="subtle">A place we want to go</label><input id="placeInput" class="field" placeholder="A city, beach, café, anywhere...">
+   <div class="action-row"><button class="btn small" id="addPlace">Add to our places</button><button class="btn blue small" id="openMap">Open map</button></div>
+   <div id="placesList" class="note-list"></div>
+   <p class="subtle">Map links open in Google Maps. Add a destination to keep it in your list.</p>
+  </div>
+ </div>
+</section>
+
+<section id="questions" class="section">
+ <div class="section-head"><div><div class="eyebrow">let's never run out of things to ask</div><h2>The question wheel</h2></div><p>2,000+ conversation prompts, from silly little things to big life conversations. Pick a category and spin.</p></div>
+ <div class="grid">
+  <div class="card span-8"><div class="wheel-box">
+   <div class="chips" id="categoryChips"></div><div class="question" id="questionText">Ready to find out something new about each other?</div>
+   <button class="btn" id="spin">Spin the wheel ✦</button>
+  </div>
+  <div class="action-row"><button class="btn soft small" id="saveQuestion">Save this question</button><button class="btn ghost small" id="copyQuestion">Copy question</button></div>
+  <div class="subtle" id="questionCount">2,000+ prompts in the wheel</div></div>
+  <div class="card span-4"><h3>Our answer journal</h3><p>Save what you said so you can look back on it later.</p>
+   <label class="subtle">Who's answering?</label><select class="field" id="answerPerson"><option>Harlow</option><option>Alisha</option></select>
+   <textarea class="field" id="answerText" rows="4" placeholder="Write your answer here..."></textarea>
+   <div class="action-row"><button class="btn small" id="saveAnswer">Save answer</button></div><div class="answer-log" id="answerLog"></div>
+  </div>
+ </div>
+</section>
+
+<section id="goals" class="section">
+ <div class="section-head"><div><div class="eyebrow">one day at a time</div><h2>100 little adventures</h2></div><p>Long-distance goals, first-meeting plans, tiny traditions, and the memories waiting for us.</p></div>
+ <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h3>Our shared list</h3><b id="goalProgressText">0 / 100</b></div><div class="progress"><i id="goalProgress"></i></div><div class="chips" id="achievements" style="margin:12px 0 18px"></div><div class="goal-list" id="goalList"></div></div>
+</section>
+
+<section id="gallery" class="section">
+ <div class="section-head"><div><div class="eyebrow">little pieces of forever</div><h2>Our gallery</h2></div><p>Save a picture, give it a title, add the story underneath, and remove it whenever you want.</p></div>
+ <div class="card">
+  <div class="grid">
+   <div class="span-6"><label class="subtle">Choose picture(s)</label><input id="photoFiles" class="field" type="file" accept="image/*" multiple></div>
+   <div class="span-6"><label class="subtle">A little note about this upload</label><input id="photoDefaultCaption" class="field" placeholder="e.g. A screenshot I'll keep forever"></div>
+  </div>
+  <div class="action-row"><button class="btn" id="uploadPhotos">Add to our gallery ♡</button><span class="subtle" id="uploadStatus">Your photos stay in this browser on this device.</span></div>
+  <div id="galleryGrid" class="gallery-grid"><div class="empty">Your first memory is waiting to be added. ♡</div></div>
+ </div>
+</section>
+
+<section id="family" class="section">
+ <div class="section-head"><div><div class="eyebrow">a future we're excited to imagine</div><h2>Our family</h2></div><p>A soft little corner for the family you hope to build someday — names, values, traditions, and the kind of parents you want to become.</p></div>
+ <div class="grid">
+  <div class="card span-12 family-hero"><div class="eyebrow">our future, at our own pace</div><h3 style="font-size:2rem">A home full of love, patience, and tiny footsteps.</h3><p>Nothing here is a deadline or a promise about when. It's a place to dream together, learn what matters to each of you, and keep the ideas you both love.</p></div>
+  <div class="card span-6"><h3>Baby name garden</h3><p>Save names you like, add meanings or notes, and mark your favourites.</p>
+   <div class="grid"><div class="span-6"><input id="babyName" class="field" placeholder="Name idea"></div><div class="span-6"><select id="babyStyle" class="field"><option>Any / undecided</option><option>Girl name</option><option>Boy name</option><option>Unisex name</option></select></div><div class="span-12"><input id="babyMeaning" class="field" placeholder="Meaning, origin, or why you like it"></div></div>
+   <div class="action-row"><button class="btn small" id="addBabyName">Save name ♡</button><button class="btn soft small" id="suggestName">Surprise us</button></div><div class="name-list" id="babyNames"></div>
+  </div>
+  <div class="card span-6"><h3>Parent questions</h3><p>Open a question and talk it through together. There are no perfect answers — just honest conversations.</p><div id="parentQuestions"></div></div>
+  <div class="card span-6"><h3>What kind of home?</h3><p>Choose the values you hope your future home is known for.</p><div class="chips" id="valuesChips"></div><label class="subtle" style="display:block;margin-top:16px">Our family traditions / little rituals</label><textarea class="field" id="traditions" rows="4" placeholder="Sunday breakfasts, movie nights, birthdays, holidays..."></textarea><button class="btn sage small" id="saveTraditions" style="margin-top:10px">Save our ideas</button></div>
+  <div class="card span-6"><h3>Our parent promises</h3><p>Little reminders for the adults we hope to be.</p><div id="parentPromises" class="goal-list"></div></div>
+ </div>
+</section>
+
+<section id="dreams" class="section">
+ <div class="section-head"><div><div class="eyebrow">the things we're building toward</div><h2>Our dream board</h2></div><p>Save future plans, places, home ideas, dates, and pictures that feel like your shared future.</p></div>
+ <div class="card">
+  <div class="grid">
+   <div class="span-4"><input id="dreamTitle" class="field" placeholder="Dream title"></div>
+   <div class="span-8"><input id="dreamNote" class="field" placeholder="A few words about it..."></div>
+   <div class="span-12"><input id="dreamImage" class="field" type="file" accept="image/*"></div>
+  </div>
+  <div class="action-row"><button class="btn" id="addDream">Pin this dream</button><button class="btn soft" id="reasons">Give me a reason I love you</button></div>
+  <div id="dreamGrid" class="gallery-grid"></div>
+  <div class="vision" style="margin-top:18px"><div class="eyebrow">a little reminder</div><h3 class="serif" id="reasonText">I love you for all the little things that make you, you.</h3></div>
+ </div>
+</section>
+
+<section id="extras" class="section">
+ <div class="section-head"><div><div class="eyebrow">just for fun</div><h2>Little things</h2></div><p>Small ways to make the page feel alive.</p></div>
+ <div class="grid">
+  <div class="card span-6"><h3>How well do we know each other?</h3><p>Take turns answering these and see how many you get right.</p><div class="question" id="quizQ" style="min-height:80px;font-size:1.25rem">What's Alisha's favourite colour?</div><div class="action-row"><button class="btn small" id="quizReveal">Reveal answer</button><button class="btn soft small" id="quizNext">Next question</button></div><p id="quizAnswer" class="subtle"></p></div>
+  <div class="card span-6"><h3>Send a little ping</h3><p>Make a tiny message for the other person. This copies a note you can send through your usual chat app.</p><textarea id="pingText" class="field" rows="3">Hey you. Just a reminder that I'm thinking about you. ♡</textarea><div class="action-row"><button class="btn small" id="ping">Copy my ping ♡</button></div><p class="subtle" id="pingStatus"></p></div>
+ </div>
+</section>
+<div class="footer">Made of miles, memories, and a little bit of magic. ♡<br><span class="subtle">Harlow & Alisha · Us Till Eternity</span></div>
+</main>
+</div>
+<script>
+const PASS='UsTillEternity', START=new Date('2026-12-10T04:40:00+05:00');
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('olu_'+k))??d}catch{return d}};
+const set=(k,v)=>localStorage.setItem('olu_'+k,JSON.stringify(v));
+function burst(x=innerWidth/2,y=innerHeight/3){
+ const colors=['#d77d96','#e8b6c4','#a9c6ae','#9fc8df','#e7b36f'];
+ for(let i=0;i<26;i++){let p=document.createElement('i');p.className='firework';p.style.left=x+'px';p.style.top=y+'px';p.style.background=colors[i%colors.length];let a=Math.PI*2*i/26,r=45+Math.random()*80;p.style.setProperty('--x',Math.cos(a)*r+'px');p.style.setProperty('--y',Math.sin(a)*r+'px');document.body.append(p);setTimeout(()=>p.remove(),900)}
+}
+$('enter').onclick=()=>{if($('password').value===PASS){$('gate').style.display='none';$('app').style.display='block';sessionStorage.setItem('olu_unlocked','1');init();burst()}else $('gateError').textContent="That isn't our little secret. Try again ♡"};
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('enter').click()});
+if(sessionStorage.getItem('olu_unlocked')==='1'){$('gate').style.display='none';$('app').style.display='block';init()}
+function init(){
+ $('todayLabel').textContent=new Intl.DateTimeFormat('en',{dateStyle:'medium'}).format(new Date());
+ function tick(){let s=Math.max(0,Math.floor((Date.now()-START.getTime())/1000)),d=Math.floor(s/86400);s%=86400;let h=Math.floor(s/3600);s%=3600;let m=Math.floor(s/60),sec=s%60;$('days').textContent=d;$('hours').textContent=h;$('minutes').textContent=m;$('seconds').textContent=sec;
+ $('pkClock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());
+ $('ukClock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}
+ tick();setInterval(tick,1000);
+ initQuestions();initGoals();initGallery();initPlaces();initFamily();initDreams();initQuiz();initWeather();
+ document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.navlinks a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+}
+const cats={
+ Sweet:['What tiny thing makes you feel especially loved?','What is one memory of us that makes you smile instantly?','What would your perfect quiet day together look like?','What song feels like a little piece of us?','What is a small habit of mine you find adorable?','What would you put in a care package for me?','What nickname makes you happiest?','What is one ordinary thing you cannot wait to do together?'],
+ Personal:['What is something you wish people understood about you?','When do you feel most like yourself?','What is a childhood memory you still carry?','What helps you feel safe enough to be honest?','What is something you are proud of but rarely mention?','What is a fear you want to grow through?','What does being understood feel like to you?'],
+ Serious:['How should we handle disagreements respectfully?','What does trust look like in everyday actions?','What boundary is important for you in a relationship?','How can we make space for each other on difficult days?','What does a healthy apology look like to you?','How do you prefer to receive reassurance?','What should we never stop communicating about?'],
+ Future:['What kind of home would make you feel peaceful?','Which country or city would you love to explore together?','What family tradition would you like to start?','What would our ideal weekend look like years from now?','What are three things you want us to learn together?','What would you like our future home to feel like?','What is one dream we can start planning gently now?'],
+ Fun:['If we had a whole day with no plans, what would we do?','Which fictional world would we visit for a weekend?','What silly competition would you absolutely win?','If our relationship had a mascot, what would it be?','What snack should become our official snack?','What would our couple theme song be?','Who would survive longer in a zombie movie, and why?'],
+ Deep:['What does a meaningful life look like to you?','What do you hope your future self remembers?','What belief have you changed your mind about?','What does forgiveness mean to you?','What kind of impact do you want to leave on people?','When do you feel most hopeful?','What does growing together mean to you?']
+};
+let activeCat='All',currentQuestion='';
+function initQuestions(){
+ const chips=$('categoryChips');['All',...Object.keys(cats)].forEach(c=>{let b=document.createElement('button');b.className='chip'+(c==='All'?' selected':'');b.textContent=c;b.onclick=()=>{activeCat=c;[...chips.children].forEach(x=>x.classList.toggle('selected',x.textContent===c));};chips.append(b)});
+ const extras=['Tell me about a place you want to show me.','What is a tiny goal for this week?','What would you like to learn from me?','What is something new we should try together?','What is one thing you want to remember about this year?'];
+ const all=Object.entries(cats).flatMap(([c,arr])=>arr.map(q=>({c,q}))).concat(extras.map(q=>({c:'All',q})));
+ // More than 2,000 distinct prompts by combining thoughtful base prompts with playful follow-up lenses.
+ const lenses=[
+ 'and why?','and what makes it special?','and how could we make it happen?','and what would you want me to know?','and what is one detail you would add?','and how has that changed over time?','and what would the other person be surprised to hear?','and what is the first step?','and what memory does it bring back?','and what would make it even better?',
+ 'and what would your younger self say?','and what would future-you say?','and what would you do first?','and who would you tell?','and what would you name it?','and what would it look like?','and what would it sound like?','and what would you keep the same?','and what would you change?','and what would make you laugh?',
+ 'and what would make it meaningful?','and what would you want to remember?','and what would you be nervous about?','and what would make you feel brave?','and what would you teach me?','and what would you want to learn?','and what is the funniest version?','and what is the most peaceful version?','and what is a tiny detail that matters?','and what would you add to the plan?',
+ 'and what would you choose if there were no limits?','and what is a realistic first step?','and what would make it feel like us?','and what would you take a picture of?','and what would you tell your best friend?','and what would you want to try twice?','and what would surprise you most?','and what would make it unforgettable?','and what is one thing you have never said out loud?','and what would you want me to ask next?',
+ 'and what is the opposite of your first answer?','and what would you put on a playlist for it?','and what would the perfect day include?','and what would you leave out?','and what would you want to celebrate?','and what would make you feel understood?','and what would you want to write down?','and what would you want to do together?','and what would you hope we remember?'
+];
+ const expanded=[];for(let i=0;i<all.length;i++){expanded.push(all[i]);for(let j=0;j<lenses.length;j++)expanded.push({c:all[i].c,q:all[i].q.replace(/\?$/,'')+' '+lenses[j]})}
+ window.questionPool=expanded;
+ $('questionCount').textContent=expanded.length.toLocaleString()+' conversation prompts';
+ $('spin').onclick=()=>{let pool=expanded.filter(x=>activeCat==='All'||x.c===activeCat);let item=pool[Math.floor(Math.random()*pool.length)];currentQuestion=item.q;$('questionText').textContent=currentQuestion;burst(innerWidth/2,innerHeight/2)};
+ $('saveQuestion').onclick=()=>{if(!currentQuestion)return;let arr=get('savedQuestions',[]);arr.unshift(currentQuestion);set('savedQuestions',arr);$('questionCount').textContent='Saved '+arr.length+' questions · '+expanded.length.toLocaleString()+' in the wheel';burst()};
+ $('copyQuestion').onclick=()=>currentQuestion&&navigator.clipboard?.writeText(currentQuestion);
+ $('saveAnswer').onclick=()=>{let v=$('answerText').value.trim();if(!v)return;let arr=get('answers',[]);arr.unshift({who:$('answerPerson').value,q:currentQuestion||'A thought to remember',a:v,date:new Date().toLocaleDateString()});set('answers',arr);$('answerText').value='';renderAnswers();burst()};
+ renderAnswers();
+}
+function renderAnswers(){let arr=get('answers',[]);$('answerLog').innerHTML=arr.slice(0,12).map(x=>`<div class="log-item"><b>${esc(x.who)} · ${esc(x.date)}</b><div class="subtle">${esc(x.q)}</div><p>${esc(x.a)}</p></div>`).join('')||'<div class="empty">Your saved answers will live here.</div>'}
+const goals=[
+'Have our first proper video date','Watch a film at the exact same time','Make a shared playlist','Send each other handwritten letters','Make a playlist for a long journey','Cook the same recipe on call','Take a screenshot of a favourite call','Create a shared photo album','Plan our first meeting together','Pick a place for our first meal','Make a silly couple quiz','Learn a phrase in each other’s accent','Share childhood stories','Have a stargazing call','Celebrate a tiny win together','Make a list of dream destinations','Send a surprise care package','Read the same book','Have a themed movie night','Make a shared bucket list','Take matching photos in our cities','Make a digital scrapbook','Create a yearly tradition','Write letters for our future selves','Plan a picnic for when we meet','Visit a museum together','Go on a bookstore date','Try a new dessert together','Make a map of places to visit','Have a no-phone conversation date','Create a family recipe book','Pick a future pet name','Choose a future home vibe','Make a list of family traditions','Build a dream board together','Celebrate our anniversary','Take a photo at the same time each year','Make a time capsule','Make a playlist for a road trip','Watch a sunrise together in person','Take a train journey together','Visit a garden or botanical park','Go to a seaside town','Have a matching outfit day','Make a scrapbook page each','Write 10 things we appreciate','Create a shared calendar of special days','Make a list of our favourite memories','Have a board-game night','Try a new hobby together','Learn a dance for fun','Make a silly cooking video','Have a themed dinner date','Pick a signature dessert','Visit a local market together','Take a photo booth picture','Make a mini travel journal','Plan a weekend getaway','Go on a nature walk','Have a museum-and-coffee day','Make a playlist of songs from our story','Create a tradition for rainy days','Decorate a space together','Choose a meaningful keepsake','Make a list of things to teach each other','Learn basic phrases in another language','Make a list of comfort films','Share favourite childhood cartoons','Have a proper long phone-free date','Make a future home moodboard','Plan a garden or balcony','Choose a family celebration tradition','Make a list of values we share','Write down our best advice for each other','Create a little annual photo book','Have a picnic under the stars','Visit a historic place','Go to an aquarium','Explore a new city with no strict plan','Have a breakfast date','Make a shared recipe','Create a memory jar','Send a voice note for a hard day','Make a playlist for each season','Plan a birthday surprise','Have a silly awards night','Make a list of future firsts','Choose a special place to revisit','Take a picture in the same pose each year','Make a list of causes we care about','Have a creative night painting or drawing','Make a family traditions list','Plan a future holiday','Write a note to open in five years','Make a list of our favourite little things','Celebrate 100 days of something','Make a home full of laughter and kindness','Keep choosing patience and honest communication','Make more memories than we can count','Celebrate the small, ordinary days too'
+];
+function initGoals(){let done=get('goals',[]);$('goalList').innerHTML=goals.map((g,i)=>`<label class="goal-item"><input type="checkbox" data-goal="${i}" ${done.includes(i)?'checked':''}><span>${i+1}. ${esc(g)}</span></label>`).join('');$('goalList').onchange=e=>{let i=Number(e.target.dataset.goal);if(!Number.isFinite(i))return;let a=get('goals',[]);a=e.target.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);set('goals',a);goalProgress();if(e.target.checked)burst()};goalProgress()}
+function goalProgress(){let n=get('goals',[]).length;$('goalProgressText').textContent=n+' / 100';$('goalProgress').style.width=n+'%';const milestones=[[1,'First little adventure'],[5,'Getting started'],[10,'Ten memories in motion'],[25,'Quarter-way dreamers'],[50,'Halfway to a hundred'],[75,'Almost a century'],[100,'A hundred reasons to celebrate']];$('achievements').innerHTML=milestones.map(([m,label])=>`<span class="chip ${n>=m?'selected':''}" title="${n>=m?'Unlocked':'Locked'}">${n>=m?'✦':'◇'} ${label}</span>`).join('') }
+function initPlaces(){let arr=get('places',[]);function render(){$('placesList').innerHTML=arr.map((p,i)=>`<div class="note-item">${esc(p)} <button class="btn ghost small" data-remove="${i}" style="float:right">Remove</button></div>`).join('')||'<div class="subtle">Your saved places will appear here.</div>';};$('addPlace').onclick=()=>{let v=$('placeInput').value.trim();if(!v)return;arr.push(v);set('places',arr);$('placeInput').value='';render()};$('placesList').onclick=e=>{if(e.target.dataset.remove!==undefined){arr.splice(+e.target.dataset.remove,1);set('places',arr);render()}};$('openMap').onclick=()=>{let v=$('placeInput').value.trim()||arr.at(-1)||'places to visit together';window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v),'_blank')};render()}
+function initGallery(){
+ let db;const req=indexedDB.open('OurLittleUniverseDB',1);req.onupgradeneeded=()=>{let d=req.result;if(!d.objectStoreNames.contains('photos'))d.createObjectStore('photos',{keyPath:'id'})};req.onsuccess=()=>{db=req.result;renderPhotos()};
+ function store(mode,fn){if(!db)return;let tx=db.transaction('photos',mode),s=tx.objectStore('photos');fn(s)}
+ $('uploadPhotos').onclick=()=>{let files=[...$('photoFiles').files];if(!files.length){$('uploadStatus').textContent='Choose at least one picture first.';return}if(!db){$('uploadStatus').textContent='Gallery is opening — try again in a moment.';return}let caption=$('photoDefaultCaption').value.trim();let count=0;files.forEach(file=>{let r=new FileReader();r.onload=()=>{store('readwrite',s=>s.put({id:crypto.randomUUID(),data:r.result,title:file.name.replace(/\.[^.]+$/,''),caption,date:new Date().toLocaleDateString(),place:''}));count++;if(count===files.length){$('uploadStatus').textContent=count+' photo(s) added.';$('photoFiles').value='';renderPhotos();burst()}};r.readAsDataURL(file)})};
+ function renderPhotos(){if(!db)return;store('readonly',s=>{let r=s.getAll();r.onsuccess=()=>{let arr=r.result.sort((a,b)=>b.id.localeCompare(a.id));$('galleryGrid').innerHTML=arr.map(p=>`<article class="photo-card"><img src="${p.data}" alt="${esc(p.title)}"><div class="photo-info"><b>${esc(p.title)}</b><p>${esc(p.caption||'Add a little story to this picture.')}</p><div class="subtle">${esc(p.date||'')} ${p.place?'· '+esc(p.place):''}</div><div class="photo-actions"><button class="btn soft small" data-edit="${p.id}">Edit details</button><button class="btn ghost small" data-delete="${p.id}">Delete</button></div></div></article>`).join('')||'<div class="empty">Your first memory is waiting to be added. ♡</div>'}})}
+ $('galleryGrid').onclick=e=>{let id=e.target.dataset.delete||e.target.dataset.edit;if(!id)return;if(e.target.dataset.delete){if(confirm('Delete this picture from this browser?')){store('readwrite',s=>s.delete(id));setTimeout(renderPhotos,100)}}else{store('readonly',s=>{let r=s.get(id);r.onsuccess=()=>{let p=r.result;if(!p)return;let title=prompt('Picture title',p.title);if(title===null)return;let caption=prompt('Write something underneath the picture',p.caption||'');if(caption===null)return;let place=prompt('Where was this?',p.place||'');if(place===null)return;p.title=title;p.caption=caption;p.place=place;store('readwrite',x=>x.put(p));setTimeout(renderPhotos,100)}})}};
+}
+const parentQs=[
+['How would we want a child to feel when they come to us with a problem?','Think about listening first, staying calm, and making home a safe place to be honest.'],
+['What values would we most want to teach?','Choose a few values you can model through everyday actions, not just words.'],
+['How should we handle disagreements as parents?','Talk about staying respectful, repairing after conflict, and presenting a united but thoughtful approach.'],
+['What would a fair balance of responsibilities look like?','Consider time, work, rest, emotional labour, and asking for help.'],
+['How would we encourage curiosity and learning?','Imagine books, questions, nature, creativity, and letting a child explore interests.'],
+['What traditions would make our family feel like ours?','Think of small repeatable rituals for ordinary days and special occasions.'],
+['How would we talk about feelings in our home?','Make room for every feeling while teaching kind and safe ways to express it.'],
+['What would we do when we make a parenting mistake?','Model accountability: apologise, explain, repair, and keep learning.'],
+['How do we want to balance screen time and real-world experiences?','Discuss shared expectations, outdoor time, hobbies, and being present.'],
+['Who could be part of our support circle?','Think about trusted family, friends, and professionals who could help when needed.'],
+['What kind of education and experiences would we hope to offer?','Focus on curiosity, opportunity, and supporting each child as an individual.'],
+['How do we want to protect time for our relationship too?','Discuss regular check-ins, shared responsibilities, and making time for each other.']
+];
+function initFamily(){
+ $('parentQuestions').innerHTML=parentQs.map(([q,a])=>`<details class="question-card"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+ const values=['Kindness','Patience','Honesty','Curiosity','Respect','Humour','Creativity','Courage','Generosity','Faith in each other','Learning','Warmth'];let picked=get('values',[]);
+ $('valuesChips').innerHTML=values.map(v=>`<button class="chip ${picked.includes(v)?'selected':''}" data-value="${esc(v)}">${esc(v)}</button>`).join('');
+ $('valuesChips').onclick=e=>{let v=e.target.dataset.value;if(!v)return;picked=picked.includes(v)?picked.filter(x=>x!==v):[...picked,v];set('values',picked);e.target.classList.toggle('selected',picked.includes(v))};
+ $('traditions').value=get('traditions','');$('saveTraditions').onclick=()=>{set('traditions',$('traditions').value);burst()};
+ const promises=['We will listen before we assume.','We will apologise when we get it wrong.','We will make home a place where questions are welcome.','We will respect each child as their own person.','We will share the work and ask for help.','We will make time for play, rest, and laughter.'];$('parentPromises').innerHTML=promises.map(x=>`<label class="goal-item"><input type="checkbox"><span>${esc(x)}</span></label>`).join('');
+ let names=get('babyNames',[]);const render=()=>{$('babyNames').innerHTML=names.map((n,i)=>`<div class="name-item"><div><div class="name">${esc(n.name)}</div><small>${esc(n.style)} · ${esc(n.meaning||'No note yet')}</small></div><button class="btn ghost small" data-name-remove="${i}">Remove</button></div>`).join('')||'<div class="subtle">Your favourite names will bloom here.</div>'};
+ $('addBabyName').onclick=()=>{let name=$('babyName').value.trim();if(!name)return;names.unshift({name,style:$('babyStyle').value,meaning:$('babyMeaning').value.trim()});set('babyNames',names);$('babyName').value='';$('babyMeaning').value='';render();burst()};
+ $('babyNames').onclick=e=>{let i=e.target.dataset.nameRemove;if(i===undefined)return;names.splice(+i,1);set('babyNames',names);render()};
+ const suggestions=[['Amelia','Girl name','Industrious; timeless and gentle'],['Mila','Girl name','Gracious or dear'],['Eliana','Girl name','Often associated with light'],['Noah','Boy name','Rest and comfort'],['Adam','Boy name','A classic name with deep roots'],['Zayn','Boy name','Beauty and grace'],['Ari','Unisex name','Short, bright, and easy to say'],['Sami','Unisex name','Elevated or noble in some origins'],['Lina','Girl name','A soft international name'],['Elias','Boy name','A timeless form of Elijah']];
+ $('suggestName').onclick=()=>{let n=suggestions[Math.floor(Math.random()*suggestions.length)];$('babyName').value=n[0];$('babyStyle').value=n[1];$('babyMeaning').value=n[2];burst()};
+ render();
+}
+function initDreams(){let arr=get('dreams',[]);function render(){$('dreamGrid').innerHTML=arr.map((d,i)=>`<article class="photo-card">${d.image?`<img src="${d.image}" alt="">`:''}<div class="photo-info"><b>${esc(d.title)}</b><p>${esc(d.note)}</p><button class="btn ghost small" data-dream-delete="${i}">Remove</button></div></article>`).join('')||'<div class="empty">Pin your first little dream here.</div>'}
+ $('addDream').onclick=()=>{let title=$('dreamTitle').value.trim();if(!title)return;let note=$('dreamNote').value.trim(),f=$('dreamImage').files[0];const save=image=>{arr.unshift({title,note,image});set('dreams',arr);$('dreamTitle').value='';$('dreamNote').value='';$('dreamImage').value='';render();burst()};if(f){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(f)}else save('')};
+ $('dreamGrid').onclick=e=>{let i=e.target.dataset.dreamDelete;if(i===undefined)return;arr.splice(+i,1);set('dreams',arr);render()};$('reasons').onclick=()=>{let reasons=['I love the way your little expressions tell a whole story.','I love how a simple conversation with you can turn an ordinary day around.','I love the person you are when nobody is asking you to perform.','I love the tiny details that make you unmistakably you.','I love that we keep finding ways to make the distance feel smaller.','I love your humour, your thoughts, and the way you see the world.','I love the future we get to imagine, one honest conversation at a time.'];$('reasonText').textContent=reasons[Math.floor(Math.random()*reasons.length)];burst()};render()}
+const quiz=[['What is Alisha’s favourite colour?','Pink.'],['What platform did we first meet on?','Equals.'],['Where did we exchange socials?','Instagram.'],['What date do we mark as our start?','10 December 2026.'],['Which two countries are part of our long-distance story?','Pakistan and the United Kingdom.'],['What is this little website called?','Our Little Universe.']];
+let qi=0;function initQuiz(){function show(){$('quizQ').textContent=quiz[qi][0];$('quizAnswer').textContent=''}$('quizReveal').onclick=()=>{$('quizAnswer').textContent=quiz[qi][1]};$('quizNext').onclick=()=>{qi=(qi+1)%quiz.length;show()};$('ping').onclick=()=>{navigator.clipboard?.writeText($('pingText').value).then(()=>$('pingStatus').textContent='Copied — send it to your person. ♡').catch(()=>$('pingStatus').textContent='Select and copy your message.');burst()};show()}
+
+function weatherLabel(code){
+ const labels={0:'Clear sky',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Foggy',48:'Foggy',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Rain showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+ return labels[code]||'Current conditions';
+}
+async function loadWeather(lat,lon,target,detail){
+ try{
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`);
+  if(!r.ok)throw new Error('Weather unavailable');
+  const j=await r.json();$(target).textContent=Math.round(j.current.temperature_2m)+'°C';if(detail)$(detail).textContent=weatherLabel(j.current.weather_code);
+ }catch(e){$(target).textContent='Unavailable';if(detail)$(detail).textContent='Could not load weather right now.'}
+}
+function initWeather(){
+ loadWeather(33.5651,73.0169,'pkWeather','pkWeatherDetail');
+ $('ukWeatherBtn').onclick=async()=>{
+  const city=$('ukCity').value.trim();if(!city){$('ukWeather').textContent='Enter her UK city first.';return}
+  $('ukWeather').textContent='Looking up '+city+'…';
+  try{
+   const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name='+encodeURIComponent(city));
+   const j=await r.json();if(!j.results?.length)throw new Error('City not found');
+   const place=j.results[0];const f=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,weather_code&timezone=auto`);
+   if(!f.ok)throw new Error('Weather unavailable');const w=await f.json();
+   $('ukWeather').textContent=`${place.name}: ${Math.round(w.current.temperature_2m)}°C · ${weatherLabel(w.current.weather_code)}`;
+  }catch(e){$('ukWeather').textContent='Could not find that city or load its weather. Try another spelling.'}
+ };
+}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body>
+</html>
